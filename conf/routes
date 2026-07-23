@@ -1,0 +1,27 @@
+# Peak Coffee Roasters — Routes
+
+# Home / Product Catalog
+GET     /                           controllers.HomeController.index()
+GET     /api/coffees                controllers.CoffeeController.list(roast: Option[String], origin: Option[String], minPriceCents: Option[Int], maxPriceCents: Option[Int], page: Option[Int])
+GET     /api/coffees/:id            controllers.CoffeeController.apiShow(id: Long)
+
+# Product Detail
+GET     /products/:id               controllers.CoffeeController.show(id: Long)
+
+# Cart
+GET     /cart                       controllers.CartController.show()
+GET     /api/cart                   controllers.CartController.getCart()
+POST    /api/cart/add               controllers.CartController.add()
+PUT     /api/cart/update             controllers.CartController.update()
+DELETE  /api/cart/remove/:id        controllers.CartController.remove(id: Long)
+
+# Checkout
+GET     /checkout                   controllers.OrderController.checkoutForm()
+POST    /api/checkout               controllers.OrderController.submit()
+
+# Order Confirmation
+GET     /order/:id                  controllers.OrderController.confirmation(id: Long)
+GET     /api/orders/:id             controllers.OrderController.orderJson(id: Long)
+
+# Static assets
+GET     /assets/*file               controllers.Assets.versioned(path = "/public", file: Asset)
