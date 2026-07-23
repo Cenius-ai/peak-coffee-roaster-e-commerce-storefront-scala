@@ -1,0 +1,43 @@
+@(coffee: models.Coffee)(implicit request: RequestHeader)
+
+@main(coffee.name, csrfToken = helper.CSRF.getToken.value) {
+<div class="detail-layout">
+  <a href="/" class="back-link">&larr; Back to Shop</a>
+  <article class="product-detail">
+    <div class="detail-image-wrap @coffee.roastType.toLowerCase-roast">
+      <img src="@coffee.imageUrl" alt="@coffee.name" class="detail-image">
+    </div>
+    <div class="detail-body">
+      <div class="product-meta">
+        <span class="roast-badge roast-@coffee.roastType.toLowerCase">@coffee.roastType</span>
+        <span class="origin-label">@coffee.origin</span>
+      </div>
+      <h1 class="detail-name">@coffee.name</h1>
+      <p class="detail-desc">@coffee.description</p>
+      <div class="detail-footer">
+        <span class="product-price detail-price">@{
+          f"$$${coffee.priceCents / 100.0}%.2f"
+        }</span>
+        <span class="stock-info @if(coffee.stockQuantity < 10) {stock-low}">
+          @if(coffee.stockQuantity > 0) {
+            @coffee.stockQuantity in stock
+          } else {
+            Out of stock
+          }
+        </span>
+      </div>
+      <button class="add-to-cart-btn add-to-cart-large"
+              data-coffee-id="@coffee.id"
+              data-coffee-name="@coffee.name"
+              onclick="addToCart(@coffee.id, event)"
+              @if(coffee.stockQuantity == 0) { disabled }>
+        @if(coffee.stockQuantity > 0) {
+          +&nbsp;Add to Cart
+        } else {
+          Out of Stock
+        }
+      </button>
+    </div>
+  </article>
+</div>
+}

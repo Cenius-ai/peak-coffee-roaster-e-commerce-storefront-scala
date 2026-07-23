@@ -1,0 +1,74 @@
+@(lines: Seq[models.CartLine])(implicit request: RequestHeader)
+
+@main("Cart", csrfToken = helper.CSRF.getToken.value) {
+<div class="cart-layout">
+  <a href="/" class="back-link">&larr; Continue Shopping</a>
+
+  <h1 class="cart-title">Your Cart</h1>
+
+  @if(lines.isEmpty) {
+    <div class="empty-state">
+      <h2>Your cart is empty</h2>
+      <p>Start exploring our single-origin coffees.</p>
+      <a href="/" class="cta-btn">Browse Coffees</a>
+    </div>
+  } else {
+    <div class="cart-table-wrap">
+      <table class="cart-table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Total</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for(line <- lines) {
+            <tr data-cart-item-id="@line.cartItemId" class="cart-row">
+              <td class="cart-product-cell">
+                <div class="cart-product">
+                  <img src="@line.imageUrl" alt="@line.name" class="cart-thumb">
+                  <div>
+                    <strong>@line.name</strong>
+                    <span class="cart-origin">@line.origin &middot; @line.roastType</span>
+                  </div>
+                </div>
+              </td>
+              <td class="cart-price-cell">@{
+                f"$$${line.priceCents / 100.0}%.2f"
+              }</td>
+              <td class="cart-qty-cell">
+                <div class="qty-control">
+                  <button class="qty-btn" onclick="updateCartQty(@line.cartItemId, @(line.quantity - 1))" aria-label="Decrease quantity">&minus;</button>
+                  <span class="qty-value">@line.quantity</span>
+                  <button class="qty-btn" onclick="updateCartQty(@line.cartItemId, @(line.quantity + 1))" aria-label="Increase quantity">+</button>
+                </div>
+              </td>
+              <td class="cart-line-total">@{
+                f"$$${line.lineTotal / 100.0}%.2f"
+              }</td>
+              <td>
+                <button class="remove-btn" onclick="removeFromCart(@line.cartItemId)" aria-label="Remove @line.name">&times;</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cart-summary-bar">
+      <div class="cart-totals">
+        <span class="total-label">Subtotal</span>
+        <span class="total-value" id="cart-subtotal">@{
+          val subtotal = lines.map(_.lineTotal).sum
+          f"$$${subtotal / 100.0}%.2f"
+        }</span>
+        <span class="total-items" id="cart-total-items">@lines.map(_.quantity).sum items</span>
+      </div>
+      <a href="/checkout" class="checkout-btn">Proceed to Checkout</a>
+    </div>
+  }
+</div>
+}

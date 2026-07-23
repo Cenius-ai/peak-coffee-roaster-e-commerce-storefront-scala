@@ -1,0 +1,82 @@
+@(coffees: Seq[models.Coffee])(implicit request: RequestHeader)
+
+@main("Shop", csrfToken = helper.CSRF.getToken.value) {
+<div class="catalog-layout">
+  <aside class="filter-sidebar">
+    <div class="filter-card">
+      <h3 class="filter-title">Roast</h3>
+      <div class="filter-pills">
+        <button class="filter-pill active" data-filter="roast" data-value="">All</button>
+        <button class="filter-pill" data-filter="roast" data-value="Light">Light</button>
+        <button class="filter-pill" data-filter="roast" data-value="Medium">Medium</button>
+        <button class="filter-pill" data-filter="roast" data-value="Dark">Dark</button>
+      </div>
+    </div>
+    <div class="filter-card">
+      <h3 class="filter-title">Origin</h3>
+      <div class="filter-pills">
+        <button class="filter-pill active" data-filter="origin" data-value="">All</button>
+        <button class="filter-pill" data-filter="origin" data-value="Ethiopia">Ethiopia</button>
+        <button class="filter-pill" data-filter="origin" data-value="Colombia">Colombia</button>
+        <button class="filter-pill" data-filter="origin" data-value="Kenya">Kenya</button>
+        <button class="filter-pill" data-filter="origin" data-value="Brazil">Brazil</button>
+        <button class="filter-pill" data-filter="origin" data-value="Sumatra">Sumatra</button>
+        <button class="filter-pill" data-filter="origin" data-value="Costa Rica">Costa Rica</button>
+        <button class="filter-pill" data-filter="origin" data-value="Guatemala">Guatemala</button>
+      </div>
+    </div>
+    <div class="filter-card sticky-cta">
+      <a href="/cart" class="cta-btn">View Cart <span id="sidebar-cart-count"></span></a>
+    </div>
+  </aside>
+
+  <section class="product-grid-section">
+    <div class="hero-banner">
+      <h1 class="hero-title">Fresh Roasted,<br>Peak Flavour.</h1>
+      <p class="hero-subtitle">Single-origin coffees roasted in small batches and shipped within 48 hours.</p>
+    </div>
+
+    <div id="product-grid" class="product-grid">
+      @for(coffee <- coffees) {
+        @productCard(coffee)
+      }
+    </div>
+
+    <div id="pagination" class="pagination-row">
+      <span id="showing-info">Showing @coffees.size products</span>
+    </div>
+  </section>
+</div>
+}
+
+@productCard(coffee: models.Coffee) = {
+  <article class="product-card">
+    <a href="/products/@coffee.id" class="product-card-link">
+      <div class="product-image-wrap @coffee.roastType.toLowerCase-roast">
+        <img src="@coffee.imageUrl" alt="@coffee.name" class="product-image" loading="lazy">
+      </div>
+      <div class="product-card-body">
+        <div class="product-meta">
+          <span class="roast-badge roast-@coffee.roastType.toLowerCase">@coffee.roastType</span>
+          <span class="origin-label">@coffee.origin</span>
+        </div>
+        <h3 class="product-name">@coffee.name</h3>
+        <p class="product-desc">@coffee.description.take(120)…</p>
+        <div class="product-footer">
+          <span class="product-price">@formatPrice(coffee.priceCents)</span>
+          <button class="add-to-cart-btn"
+                  data-coffee-id="@coffee.id"
+                  data-coffee-name="@coffee.name"
+                  onclick="addToCart(@coffee.id, event)"
+                  aria-label="Add @coffee.name to cart">
+            +&nbsp;Add
+          </button>
+        </div>
+      </div>
+    </a>
+  </article>
+}
+
+@formatPrice(cents: Int) = @{
+  f"$$${cents / 100.0}%.2f"
+}

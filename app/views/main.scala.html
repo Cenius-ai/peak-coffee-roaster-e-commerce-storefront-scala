@@ -1,0 +1,56 @@
+@(title: String, cartCount: Int = 0, csrfToken: String = "")(content: Html)
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="@csrfToken">
+  <title>@title — Peak Coffee Roasters</title>
+  <link rel="stylesheet" href="@routes.Assets.versioned("lib/bootstrap/css/bootstrap.min.css")">
+  <link rel="stylesheet" href="@routes.Assets.versioned("stylesheets/main.css")">
+  <link rel="icon" type="image/svg+xml" href="@routes.Assets.versioned("images/icon.svg")">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner container-fluid">
+      <a href="/" class="logo-link">
+        <span class="logo-mark">&#9670;</span>
+        <span class="logo-text">Peak</span>
+      </a>
+      <button id="hamburger-btn" class="hamburger-btn d-lg-none" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+      <nav id="main-nav" class="nav-links">
+        <a href="/" class="nav-link">Shop</a>
+        <a href="/cart" class="nav-link cart-nav-link">
+          Cart
+          <span id="cart-counter" class="cart-badge @if(cartCount == 0) {hidden}">@cartCount</span>
+        </a>
+      </nav>
+      <button id="theme-toggle" class="theme-btn" aria-label="Toggle theme" title="Toggle light/dark theme">
+        <span class="theme-icon-dark">&#9790;</span>
+        <span class="theme-icon-light">&#9728;</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="site-main">
+    @content
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner container-fluid">
+      <p class="footer-brand">Peak Coffee Roasters</p>
+      <p class="footer-tagline">Specialty coffee, roasted with care.</p>
+      <p class="footer-fine">Mock-checkout demo — no real payments processed. Test card: 4242 4242 4242 4242</p>
+    </div>
+  </footer>
+
+  <script src="@routes.Assets.versioned("lib/bootstrap/js/bootstrap.bundle.min.js")"></script>
+  <script src="@routes.Assets.versioned("javascripts/theme.js")"></script>
+  <script src="@routes.Assets.versioned("javascripts/cart.js")"></script>
+  <script src="@routes.Assets.versioned("javascripts/nav.js")"></script>
+</body>
+</html>

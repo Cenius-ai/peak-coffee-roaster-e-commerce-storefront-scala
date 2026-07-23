@@ -1,0 +1,98 @@
+@(lines: Seq[models.CartLine], form: models.CheckoutForm, errors: Map[String, String] = Map.empty)(implicit request: RequestHeader)
+
+@main("Checkout") {
+<div class="checkout-layout">
+  <a href="/cart" class="back-link">&larr; Back to Cart</a>
+
+  <h1 class="checkout-title">Checkout</h1>
+
+  @if(errors.get("general").nonEmpty) {
+    <div class="alert alert-error">@errors("general")</div>
+  }
+
+  <div class="checkout-grid">
+    <form method="POST" action="/api/checkout" class="checkout-form" id="checkout-form">
+      @helper.CSRF.formField
+
+      <fieldset class="checkout-fieldset">
+        <legend class="fieldset-legend">Shipping</legend>
+        @checkoutField("shippingName", "Full Name", form.shippingName, errors)
+        @checkoutField("shippingAddress", "Address", form.shippingAddress, errors)
+        <div class="form-row-3">
+          @checkoutField("shippingCity", "City", form.shippingCity, errors)
+          @checkoutField("shippingState", "State", form.shippingState, errors)
+          @checkoutField("shippingZip", "ZIP Code", form.shippingZip, errors)
+        </div>
+      </fieldset>
+
+      <fieldset class="checkout-fieldset">
+        <legend class="fieldset-legend">Billing</legend>
+        @checkoutField("billingName", "Full Name", form.billingName, errors)
+        @checkoutField("billingAddress", "Address", form.billingAddress, errors)
+        <div class="form-row-3">
+          @checkoutField("billingCity", "City", form.billingCity, errors)
+          @checkoutField("billingState", "State", form.billingState, errors)
+          @checkoutField("billingZip", "ZIP Code", form.billingZip, errors)
+        </div>
+      </fieldset>
+
+      <fieldset class="checkout-fieldset payment-fieldset">
+        <legend class="fieldset-legend">Payment <span class="mock-badge">Mock</span></legend>
+        <p class="mock-hint">This is a simulated checkout. Use test card <strong>4242 4242 4242 4242</strong> with any future expiry and any CVC.</p>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="cardNumber">Card Number</label>
+            <input type="text" id="cardNumber" name="cardNumber" placeholder="4242 4242 4242 4242"
+                   class="form-input" maxlength="19" autocomplete="cc-number">
+          </div>
+          <div class="form-group">
+            <label for="cardExpiry">Expiry (MM/YY)</label>
+            <input type="text" id="cardExpiry" name="cardExpiry" placeholder="12/28"
+                   class="form-input" maxlength="5" autocomplete="cc-exp">
+          </div>
+          <div class="form-group">
+            <label for="cardCvc">CVC</label>
+            <input type="text" id="cardCvc" name="cardCvc" placeholder="123"
+                   class="form-input" maxlength="4" autocomplete="cc-csc">
+          </div>
+        </div>
+      </fieldset>
+
+      <button type="submit" class="place-order-btn">Place Order</button>
+    </form>
+
+    <aside class="checkout-summary">
+      <h3 class="summary-title">Order Summary</h3>
+      <div class="summary-items">
+        @for(line <- lines) {
+          <div class="summary-line">
+            <span class="summary-item-name">@line.name &times; @line.quantity</span>
+            <span class="summary-item-price">@{
+              f"$$${line.lineTotal / 100.0}%.2f"
+            }</span>
+          </div>
+        }
+      </div>
+      <div class="summary-divider"></div>
+      <div class="summary-total-line">
+        <span>Total</span>
+        <span class="summary-total">@{
+          val total = lines.map(_.lineTotal).sum
+          f"$$${total / 100.0}%.2f"
+        }</span>
+      </div>
+    </aside>
+  </div>
+</div>
+}
+
+@checkoutField(name: String, label: String, value: String, errors: Map[String, String]) = {
+  <div class="form-group @if(errors.contains(name)) {has-error}">
+    <label for="@name">@label</label>
+    <input type="text" id="@name" name="@name" value="@value"
+           class="form-input" autocomplete="shipping @name.toLowerCase">
+    @errors.get(name).map { err =>
+      <span class="field-error">@err</span>
+    }
+  </div>
+}

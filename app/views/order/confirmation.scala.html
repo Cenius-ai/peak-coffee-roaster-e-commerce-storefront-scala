@@ -1,0 +1,75 @@
+@(order: models.OrderView)(implicit request: RequestHeader)
+
+@main(s"Order #${order.id}", csrfToken = helper.CSRF.getToken.value) {
+<div class="confirmation-layout">
+  <div class="confirmation-hero">
+    <span class="confirm-check">&#10003;</span>
+    <h1>Order Confirmed</h1>
+    <p class="confirm-order-id">Order <strong>#@order.id</strong> &mdash; <span class="status-badge status-@order.status">@order.status</span></p>
+    <p class="confirm-date">Placed on @{
+      val fmt = new java.text.SimpleDateFormat("MMMM d, yyyy 'at' h:mm a")
+      fmt.format(order.createdAt)
+    }</p>
+  </div>
+
+  <div class="confirmation-grid">
+    <section class="confirm-section">
+      <h2>Items</h2>
+      <table class="confirm-table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Qty</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for(item <- order.items) {
+            <tr>
+              <td>@item.coffeeName</td>
+              <td>@{
+                f"$$${item.priceCents / 100.0}%.2f"
+              }</td>
+              <td>@item.quantity</td>
+              <td>@{
+                f"$$${item.lineTotal / 100.0}%.2f"
+              }</td>
+            </tr>
+          }
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="3"><strong>Total</strong></td>
+            <td><strong>@{
+              f"$$${order.orderTotalCents / 100.0}%.2f"
+            }</strong></td>
+          </tr>
+        </tfoot>
+      </table>
+    </section>
+
+    <section class="confirm-section">
+      <h2>Shipping</h2>
+      <address class="confirm-address">
+        @order.shippingName<br>
+        @order.shippingAddress<br>
+        @order.shippingCity, @order.shippingState @order.shippingZip
+      </address>
+    </section>
+
+    <section class="confirm-section">
+      <h2>Billing</h2>
+      <address class="confirm-address">
+        @order.billingName<br>
+        @order.billingAddress<br>
+        @order.billingCity, @order.billingState @order.billingZip
+      </address>
+    </section>
+  </div>
+
+  <div class="confirm-actions">
+    <a href="/" class="cta-btn">Continue Shopping</a>
+  </div>
+</div>
+}
