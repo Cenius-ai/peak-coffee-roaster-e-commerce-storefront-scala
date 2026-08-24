@@ -1,6 +1,7 @@
 # Peak Coffee Roaster E-Commerce Storefront — complete Scala e-commerce storefront example app
 
-**Peak Coffee Roaster E-Commerce Storefront** is a free, open-source e-commerce storefront built with Scala. Peak is a modern, responsive e-commerce storefront for a coffee roastery, built with Play Framework (Scala). Run it locally, deploy it as a self-hosted e-commerce storefront, or [remix it on cenius.ai](https://cenius.ai/marketplace/p/peak-coffee-roaster-e-commerce-storefront?ref=gh&utm_campaign=peak-coffee-roaster-e-commerce-storefront-scala) to make it your own — the whole application (code, design, seeded demo data) ships in this repository under the Apache-2.0 license.
+**Peak Coffee Roaster E-Commerce Storefront** is Apache-2.0-licensed and fully open-source: a e-commerce storefront written in Scala that you can run, modify, and ship commercially without restrictions. Peak is a modern, responsive e-commerce storefront for a coffee roastery, built with Play Framework (Scala). Grab Peak Coffee Roaster E-Commerce Storefront from this repo and self-host it, or [remix it on cenius.ai](https://cenius.ai/marketplace/p/peak-coffee-roaster-e-commerce-storefront?ref=gh&utm_campaign=peak-coffee-roaster-e-commerce-storefront-scala) — the platform grants full rebrand rights on every change.
+
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE) ![Stack](https://img.shields.io/badge/Stack-Scala-3b82f6) [![Built with cenius.ai](https://img.shields.io/badge/Built%20with-cenius.ai-8b5cf6)](https://cenius.ai)
 
@@ -16,20 +17,11 @@ _Local clone? See [Quick start](#quick-start) below. cenius.ai is the zero-setup
 
 ![Peak Coffee Roaster E-Commerce Storefront demo — e-commerce storefront built with Scala](.github/media/hero_flagship.gif)
 
-▶ **[Watch the full demo video](https://cenius.ai/marketplace/p/peak-coffee-roaster-e-commerce-storefront?ref=gh&utm_campaign=peak-coffee-roaster-e-commerce-storefront-scala)** — the complete walkthrough, playing on the project's cenius.ai page · [MP4 file](.github/media/demo.mp4)
+▶ **[Full demo walkthrough](https://cenius.ai/marketplace/p/peak-coffee-roaster-e-commerce-storefront?ref=gh&utm_campaign=peak-coffee-roaster-e-commerce-storefront-scala)** — watch it on the project page · [download MP4](.github/media/demo.mp4)
 
 ## Screenshots
 
 <img src=".github/media/shot-1.png" width="32%" alt="Peak Coffee Roaster E-Commerce Storefront e-commerce storefront screenshot 1"/> <img src=".github/media/shot-2.png" width="32%" alt="Peak Coffee Roaster E-Commerce Storefront e-commerce storefront screenshot 2"/> <img src=".github/media/shot-3.png" width="32%" alt="Peak Coffee Roaster E-Commerce Storefront e-commerce storefront screenshot 3"/>
-
-## Features
-
-- Product Browsing
-- Shopping Cart Management
-- Guest Checkout
-- Responsive Design with Theme Toggle
-- Seeded Demo Coffee Data
-- Order Confirmation
 
 ## Quick start
 
@@ -69,9 +61,18 @@ After starting the server with `sbt run`, open your browser and navigate to `htt
 
 _Full guide: [`USAGE.md`](USAGE.md)_
 
+## Features
+
+- Product Browsing
+- Shopping Cart Management
+- Guest Checkout
+- Responsive Design with Theme Toggle
+- Seeded Demo Coffee Data
+- Order Confirmation
+
 ## Architecture
 
-Scala application, delivered as a complete, runnable project (85 files). Top-level layout: `app/`, `conf/`, `data/`, `project/`, `public/`. `install.sh` provisions dependencies and seeds demo data, so the app boots with something to show. Setup details live in [`INSTALL.md`](INSTALL.md).
+A self-contained Scala project (85 files): top-level directories include `app/`, `conf/`, `data/`, `project/`, `public/`. One command (`./install.sh`) covers dependency setup and demo-data seeding. Step-by-step setup guide: [`INSTALL.md`](INSTALL.md).
 
 ## FAQ
 
@@ -79,21 +80,21 @@ Scala application, delivered as a complete, runnable project (85 files). Top-lev
 
 Clone this repository and run `./install.sh`, then start the app as described in [`INSTALL.md`](INSTALL.md). Peak Coffee Roaster E-Commerce Storefront is fully self-hostable — no external services are required to try it.
 
-### How can I customize Peak Coffee Roaster E-Commerce Storefront without editing code?
-
-Describe what you want changed on [cenius.ai](https://cenius.ai/marketplace/p/peak-coffee-roaster-e-commerce-storefront?ref=gh&utm_campaign=peak-coffee-roaster-e-commerce-storefront-scala) — no code editing needed; the platform produces a fresh build you can download and deploy.
-
-### Which technology stack does Peak Coffee Roaster E-Commerce Storefront use?
+### What technologies are in Peak Coffee Roaster E-Commerce Storefront's stack?
 
 The app is built with Scala. What you see in this repo is the full production source, demo data included. Highlights include product Browsing.
 
-### Is Peak Coffee Roaster E-Commerce Storefront free for commercial use?
+### How do I make Peak Coffee Roaster E-Commerce Storefront my own brand?
+
+Yes. The MIT license lets you remove the original branding and ship under your own name. For a guided approach, [remix it on cenius.ai](https://cenius.ai/marketplace/p/peak-coffee-roaster-e-commerce-storefront?ref=gh&utm_campaign=peak-coffee-roaster-e-commerce-storefront-scala): you get a fresh build with full rebrand and relicense rights.
+
+### Can I build a business on Peak Coffee Roaster E-Commerce Storefront?
 
 Yes. The code is Apache-2.0-licensed — use it, modify it, and ship it commercially. See [LICENSE](LICENSE).
 
-### How do I make Peak Coffee Roaster E-Commerce Storefront my own brand?
+### What if I want to add features to Peak Coffee Roaster E-Commerce Storefront without coding?
 
-Absolutely. [Open it on cenius.ai](https://cenius.ai/marketplace/p/peak-coffee-roaster-e-commerce-storefront?ref=gh&utm_campaign=peak-coffee-roaster-e-commerce-storefront-scala) and remix it there — platform modifications come with full rebrand and relicense rights over your derivative, so the result is entirely yours.
+The easiest route: [visit the project on cenius.ai](https://cenius.ai/marketplace/p/peak-coffee-roaster-e-commerce-storefront?ref=gh&utm_campaign=peak-coffee-roaster-e-commerce-storefront-scala), tell the platform what to change, and collect the updated build. No source-editing needed.
 
 ## License & rebranding
 
