@@ -72,7 +72,7 @@ _Full guide: [`USAGE.md`](USAGE.md)_
 
 ## Architecture
 
-A self-contained Scala project (85 files): top-level directories include `app/`, `conf/`, `data/`, `project/`, `public/`. One command (`./install.sh`) covers dependency setup and demo-data seeding. Step-by-step setup guide: [`INSTALL.md`](INSTALL.md).
+A self-contained Scala project (37 files): top-level directories include `app/`, `conf/`, `data/`, `project/`, `public/`. One command (`./install.sh`) covers dependency setup and demo-data seeding. Step-by-step setup guide: [`INSTALL.md`](INSTALL.md).
 
 ## FAQ
 
